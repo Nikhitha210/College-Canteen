@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="Homepage">
+    <div class="navbar">
+      <ul>
+        <li>Home</li>
+        <li><a href="#menu-section" style="text-decoration: none; color: inherit;">Menu</a></li>
+        <li><a href="#order-cart" style="text-decoration: none; color: inherit;">Order</a></li>
+        <li>Aboutus</li>
+        <li>Reviews</li>
+        <li>Contact</li>
+      </ul>
+    </div>
+
+    <div class="content">
+      <div class="left">
+        <h1>Canteen and Cafeteria Ordering for College</h1>
+        <p>
+          In a college canteen, students pre-order lunch in the foodcourt and collect it at a chosen time, or order on the spot via QR code, kiosk or tablet. Business customers can order on account, and reports are available per department.
+        </p>
+        <button id="view-menu-btn">View-Menu</button>
+      </div>
+      <div class="right">
+        <img src="img_01.avif" alt="Canteen Hero" class="home_img">
+      </div>
+    </div>
+  </div>
+
+  <!-- 2x2 Photo Grid Section -->
+  <div class="second_section">
+    <div class="second_head">
+      <h1>Explore Our Tasty Food</h1>
+    </div>
+    <div class="photos_section">
+      <div class="img_food"><img src="food_img_1.png" alt="Food 1"></div>
+      <div class="img_food"><img src="food_img_2.jpg" alt="Food 2"></div>
+      <div class="img_food"><img src="food_img_3.jpg" alt="Food 3"></div>
+      <div class="img_food"><img src="food_img_4.jfif" alt="Food 4"></div>
+    </div>
+  </div>
+
+  <!-- Interactive Menu & Ordering Section -->
+  <div class="menu_section" id="menu-section">
+    <div class="second_head">
+      <h1>Canteen Menu & Quick Order</h1>
+    </div>
+
+    <div class="menu_layout">
+      <!-- Food Items Grid -->
+      <div class="menu_grid" id="menu-grid">
+        <div class="menu_card">
+          <img src="food_img_1.png" alt="Paneer Tikka Roll">
+          <div class="card_info">
+            <h3>Paneer Tikka Roll</h3>
+            <p class="price">₹80</p>
+            <button onclick="addToCart('Paneer Tikka Roll', 80)">+ Add to Order</button>
+          </div>
+        </div>
+
+        <div class="menu_card">
+          <img src="food_img_2.jpg" alt="Veg Biryani Bowl">
+          <div class="card_info">
+            <h3>Veg Biryani Bowl</h3>
+            <p class="price">₹110</p>
+            <button onclick="addToCart('Veg Biryani Bowl', 110)">+ Add to Order</button>
+          </div>
+        </div>
+
+        <div class="menu_card">
+          <img src="food_img_3.jpg" alt="Masala Dosa Combo">
+          <div class="card_info">
+            <h3>Masala Dosa Combo</h3>
+            <p class="price">₹65</p>
+            <button onclick="addToCart('Masala Dosa Combo', 65)">+ Add to Order</button>
+          </div>
+        </div>
+
+        <div class="menu_card">
+          <img src="food_img_4.jfif" alt="Cold Coffee & Sandwich">
+          <div class="card_info">
+            <h3>Cold Coffee & Sandwich</h3>
+            <p class="price">₹95</p>
+            <button onclick="addToCart('Cold Coffee & Sandwich', 95)">+ Add to Order</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Order Cart -->
+      <div class="order_cart" id="order-cart">
+        <h2>Your Order Tray</h2>
+        <div id="cart-items" class="cart_items">
+          <p class="empty_msg">Your tray is empty. Select items from the menu!</p>
+        </div>
+
+        <div class="cart_summary">
+          <div class="total_row">
+            <span>Total Amount:</span>
+            <span id="cart-total">₹0</span>
+          </div>
+
+          <label for="pickup-time">Pickup Slot:</label>
+          <select id="pickup-time">
+            <option value="12:30 PM">12:30 PM (Lunch Break 1)</option>
+            <option value="1:15 PM">1:15 PM (Lunch Break 2)</option>
+            <option value="4:15 PM">4:15 PM (Evening Snacks)</option>
+            <option value="Instant QR Pickup">Instant Pickup (10 mins)</option>
+          </select>
+
+          <button class="checkout_btn" onclick="placeOrder()">Place Pre-Order</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
+
