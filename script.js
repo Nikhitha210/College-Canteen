@@ -85,3 +85,77 @@ function placeOrder() {
   cart = [];
   renderCart();
 }
+const heading = document.getElementById("typewriter");
+
+const text = "Canteen and Cafeteria Ordering for College";
+
+let index = 0;
+
+function typeWriter() {
+    if (heading && index < text.length) {
+        heading.textContent += text.charAt(index);
+        index++;
+
+        setTimeout(typeWriter, 100);
+    }
+}
+
+typeWriter();
+
+const dot = document.querySelector(".cursor-dot");
+const outline = document.querySelector(".cursor-outline");
+
+let mouseX = 0;
+let mouseY = 0;
+
+let outlineX = 0;
+let outlineY = 0;
+
+document.addEventListener("mousemove", (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+
+    dot.style.left = mouseX + "px";
+    dot.style.top = mouseY + "px";
+});
+
+function animateCursor() {
+    outlineX += (mouseX - outlineX) * 0.15;
+    outlineY += (mouseY - outlineY) * 0.15;
+
+    outline.style.left = outlineX + "px";
+    outline.style.top = outlineY + "px";
+
+    requestAnimationFrame(animateCursor);
+}
+
+animateCursor();
+
+// 3D Mouse Tracking Effect
+const foodCards = document.querySelectorAll(".menu_card");
+
+foodCards.forEach((card) => {
+
+    card.addEventListener("mousemove", (event) => {
+
+        const rect = card.getBoundingClientRect();
+
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotateX = ((y - centerY) / centerY) * -12;
+        const rotateY = ((x - centerX) / centerX) * 12;
+
+        card.style.transform =
+            `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px)`;
+    });
+
+    card.addEventListener("mouseleave", () => {
+        card.style.transform =
+            "perspective(1000px) rotateX(0deg) rotateY(0deg)";
+    });
+
+});

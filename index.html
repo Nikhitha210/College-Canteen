@@ -5,10 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Document</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
 
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://googleapis.com" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 </head>
@@ -27,7 +32,9 @@
 
     <div class="content">
       <div class="left">
-        <h1>Canteen and Cafeteria Ordering for College</h1>
+        <h1>
+  <span id="typewriter"></span><span class="cursor">|</span>
+</h1>
         <p>
           In a college canteen, students pre-order lunch in the foodcourt and collect it at a chosen time, or order on the spot via QR code, kiosk or tablet. Business customers can order on account, and reports are available per department.
         </p>
@@ -96,7 +103,7 @@
             <button onclick="addToCart('Cold Coffee & Sandwich', 95)">+ Add to Order</button>
           </div>
         </div>
-      </div>
+      </div>e
 
       <!-- Live Order Cart -->
       <div class="order_cart" id="order-cart">
@@ -124,9 +131,15 @@
       </div>
     </div>
   </div>
-
-  <script src="script.js"></script>
+<div class="cursor-dot"></div>
+<div class="cursor-outline"></div>
+<!-- AOS -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="script.js"></script>
 </body>
 
 </html>
-

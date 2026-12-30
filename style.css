@@ -1,4 +1,3 @@
-
 * {
     margin: 0;
     padding: 0;
@@ -304,3 +303,127 @@ html {
 .checkout_btn:hover {
   background: #33221b;
 }
+.cursor {
+    color: #ff5e62;
+    font-weight: bold;
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0;
+    }
+}
+
+body {
+    cursor: none;
+}
+
+.cursor-dot {
+    width: 8px;
+    height: 8px;
+    background: #ff6b35;
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 10000;
+    transform: translate(-50%, -50%);
+}
+
+.cursor-outline {
+    width: 35px;
+    height: 35px;
+    border: 2px solid #ff6b35;
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+}
+
+/* Premium 3D Food Cards */
+
+.menu_card {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    transition: box-shadow 0.3s ease;
+    will-change: transform;
+    cursor: pointer;
+}
+
+.menu_card:hover {
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.22);
+}
+
+.menu_card img {
+    transition: transform 0.5s ease;
+}
+
+.menu_card:hover img {
+    transform: scale(1.08);
+}
+
+.menu_card .card_info {
+    position: relative;
+    transform: translateZ(25px);
+}
+
+.menu_card button {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.menu_card button:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 15px rgba(255, 100, 50, 0.25);
+}
+
+/* Premium Floating Navbar */
+
+.navbar {
+    width: 90%;
+    height: 50px;
+    margin: 20px auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 18px;
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+
+    position: sticky;
+    top: 15px;
+    z-index: 1000;
+}
+
+.navbar ul {
+    display: flex;
+    align-items: center;
+    gap: 45px;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar li {
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.navbar li:hover {
+    color: #f07845;
+}
+
+/* Navbar stays visible while scrolling */
+
