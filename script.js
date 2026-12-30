@@ -85,22 +85,32 @@ function placeOrder() {
   cart = [];
   renderCart();
 }
-const heading = document.getElementById("typewriter");
+// const heading = document.getElementById("typewriter");
 
-const text = "Canteen and Cafeteria Ordering for College";
+// const text = "Canteen and Cafeteria Ordering for College";
 
-let index = 0;
+// let index = 0;
 
-function typeWriter() {
-    if (heading && index < text.length) {
-        heading.textContent += text.charAt(index);
-        index++;
+// function typeWriter() {
+//     if (heading && index < text.length) {
+//         heading.textContent += text.charAt(index);
+//         index++;
 
-        setTimeout(typeWriter, 100);
-    }
-}
+//         setTimeout(typeWriter, 100);
+//     }
+// }
 
-typeWriter();
+// typeWriter();
+var typed = new Typed('#typewriter', {
+    strings: [
+        'Canteen and Cafeteria Ordering for College',
+        'Order Your Favourite Food!',
+        'Enjoy Delicious Meals!'
+    ],
+    typeSpeed: 70,
+    backSpeed: 70,
+    loop: true
+});
 
 const dot = document.querySelector(".cursor-dot");
 const outline = document.querySelector(".cursor-outline");
@@ -132,30 +142,19 @@ function animateCursor() {
 animateCursor();
 
 // 3D Mouse Tracking Effect
-const foodCards = document.querySelectorAll(".menu_card");
-
-foodCards.forEach((card) => {
-
-    card.addEventListener("mousemove", (event) => {
-
-        const rect = card.getBoundingClientRect();
-
-        const x = event.clientX - rect.left;
-        const y = event.clientY - rect.top;
-
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-
-        const rotateX = ((y - centerY) / centerY) * -12;
-        const rotateY = ((x - centerX) / centerX) * 12;
-
-        card.style.transform =
-            `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px)`;
-    });
-
-    card.addEventListener("mouseleave", () => {
-        card.style.transform =
-            "perspective(1000px) rotateX(0deg) rotateY(0deg)";
-    });
-
+VanillaTilt.init(document.querySelectorAll(".menu_card"), {
+    max: 15,
+    speed: 400,
+    glare: true,
+    "max-glare": 0.2
 });
+
+
+
+// Hero image animation
+gsap.from(".right img", {
+    opacity: 0,
+    x: 100,
+    duration: 1.5
+});
+
